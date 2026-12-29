@@ -18,7 +18,7 @@ def is_prime(num: int) -> str:
     3. Mulai perulangan `i` dari angka 3 dengan 2
     langkah tiap perulangannya hingga `sqrt(num)`.
     Untuk setiap perulangan,
-            - Cek apakah `num` dapat dibagi dengan 2?
+            - Cek apakah `num` dapat dibagi dengan `i`?
                     - Iya, `return "Bukan Bilangan Prima"`
     4. `return "Bilangan Prima"` karena `num` sudah lolos
     dari semua pengujian.
@@ -48,6 +48,10 @@ def is_prime(num: int) -> str:
     'Bukan Bilangan Prima'
     >>> is_prime(5)
     'Bilangan Prima'
+    >>> is_prime(9)
+    'Bukan Bilangan Prima'
+    >>> is_prime(25)
+    'Bukan Bilangan Prima'
     """
     if num == 2:
         return "Bilangan Prima"
@@ -55,7 +59,7 @@ def is_prime(num: int) -> str:
     if num < 2 or num % 2 == 0:
         return "Bukan Bilangan Prima"
 
-    for i in range(3, int(sqrt(num)), 2):
+    for i in range(3, int(sqrt(num)) + 1, 2):
         if num % i == 0:
             return "Bukan Bilangan Prima"
 
