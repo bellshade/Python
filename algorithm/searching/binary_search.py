@@ -54,10 +54,6 @@ class Comparable(Protocol):
 T = TypeVar("T", bound=Comparable)
 
 
-def _clamp(value: int, min_: int, max_: int) -> int:
-    return max(min(value, max_), min_)
-
-
 def binary_search(
     arr: SizedIndexable[T], value: T, start: int = 0, stop: int | None = None, /
 ) -> int:
@@ -69,6 +65,16 @@ def binary_search(
     Traceback (most recent call last):
     ...
     ValueError: 201 tidak ada dalam iterable
+    >>> binary_search([1, 2, 3], 3, 3)
+    Traceback (most recent call last):
+    ...
+    ValueError: 3 tidak ada dalam iterable
+    >>> binary_search([], 1)
+    Traceback (most recent call last):
+    ...
+    ValueError: 1 tidak ada dalam iterable
+    >>> binary_search(arr, 50, 0, 199)
+    50
     """
     if not isinstance(arr, SizedIndexable):
         raise TypeError(
@@ -77,8 +83,12 @@ def binary_search(
         )
 
     r = len(arr) - 1
-    r = r if stop is None else _clamp(stop, 0, r)  # batas kanan
-    L = _clamp(start, 0, r)  # batas kiri
+    r = r if stop is None else min(stop, r)  # batas kanan (inklusif)
+    L = max(start, 0)  # batas kiri
+
+    if r < 0 or L > r:
+        # rentang kosong: tidak ada indeks yang boleh diperiksa
+        raise ValueError(f"{value} tidak ada dalam iterable")
 
     while L <= r:
         if (temp := arr[(m := (L + r) // 2)]) < value:
