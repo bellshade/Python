@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import TypeVar
 
-from _types import SizedIndexable
+from _sized_indexable import SizedIndexable
 
 T = TypeVar("T")
 

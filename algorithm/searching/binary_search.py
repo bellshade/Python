@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol, TypeVar
 
-from _types import SizedIndexable
+from _sized_indexable import SizedIndexable
 
 
 class Comparable(Protocol):
