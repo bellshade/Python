@@ -138,7 +138,7 @@
     * [Ford Fulkerson](https://github.com/bellshade/Python/blob/main/algorithm/networking_flow/ford_fulkerson.py)
     * [Minimum Cut](https://github.com/bellshade/Python/blob/main/algorithm/networking_flow/minimum_cut.py)
   * Searching
-    * [ Types](https://github.com/bellshade/Python/blob/main/algorithm/searching/_types.py)
+    * [ Sized Indexable](https://github.com/bellshade/Python/blob/main/algorithm/searching/_sized_indexable.py)
     * [Binary Search](https://github.com/bellshade/Python/blob/main/algorithm/searching/binary_search.py)
     * [Linear Search](https://github.com/bellshade/Python/blob/main/algorithm/searching/linear_search.py)
   * Sorting
