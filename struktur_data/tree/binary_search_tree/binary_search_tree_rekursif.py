@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from collection.abc import Iterator
+from collections.abc import Iterator
 
 
 class Node:
@@ -110,7 +110,7 @@ class BinarySearchTree:
             new_childern.parent = node.parent
 
         if node.parent:
-            if node.paren.right == node:
+            if node.parent.right == node:
                 node.parent.right = new_childern
             else:
                 node.parent.left = new_childern
@@ -138,7 +138,8 @@ class BinarySearchTree:
         False
         """
         try:
-            self.search(label)
+            self.cari(label)
+            return True
         except Exception:
             return False
 
@@ -148,8 +149,8 @@ class BinarySearchTree:
         ke dalam tree
 
         >>> t = BinarySearchTree()
-        >>> t.put8
         >>> t.put(8)
+        >>> t.put(10)
         >>> t.get_max_label()
         10
         """
@@ -179,7 +180,7 @@ class BinarySearchTree:
         while node.left is not None:
             node = node.left
 
-        return node.left
+        return node.label
 
     def inorder_traversal(self) -> Iterator[Node]:
         """
@@ -209,7 +210,7 @@ class BinarySearchTree:
         >>> t.put(8)
         >>> t.put(10)
         >>> t.put(9)
-        >>> [i.label for t.preorder_traversal()]
+        >>> [i.label for i in t.preorder_traversal()]
         [8, 10, 9]
         """
         return self._preorder_traversal(self.root)
@@ -244,7 +245,7 @@ class BinarySearchTreeTest(unittest.TestCase):
         t.put(14)
         t.put(13)
         t.put(4)
-        t.put(8)
+        t.put(7)
         t.put(5)
 
         return t
